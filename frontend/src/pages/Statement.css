@@ -1,0 +1,325 @@
+.statement-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
+  position: relative;
+}
+
+.statement-page::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  right: -5%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  animation: float 6s ease-in-out infinite;
+}
+
+.statement-page::after {
+  content: '';
+  position: absolute;
+  bottom: -15%;
+  left: -8%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  animation: float 8s ease-in-out infinite reverse;
+}
+
+.statement-container {
+  padding-top: 50px;
+  padding-bottom: 50px;
+  position: relative;
+  z-index: 1;
+}
+
+.page-header {
+  margin-bottom: 32px;
+}
+
+.page-header h1 {
+  font-size: 42px;
+  background: linear-gradient(135deg, #ffffff 0%, #bae6fd 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 12px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.page-header p {
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 18px;
+}
+
+.statement-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.statement-card {
+  overflow: hidden;
+}
+
+.no-transactions {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.empty-state-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+}
+
+.no-transactions h3 {
+  font-size: 20px;
+  color: #1f2937;
+  margin-bottom: 8px;
+}
+
+.no-transactions p {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.transactions-table-wrapper {
+  overflow-x: auto;
+}
+
+.transactions-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.transactions-table thead {
+  background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
+  border-bottom: 2px solid rgba(14, 165, 233, 0.3);
+}
+
+.transactions-table th {
+  padding: 16px;
+  text-align: left;
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.transactions-table td {
+  padding: 16px;
+  border-bottom: 1px solid rgba(14, 165, 233, 0.1);
+  color: #1e3a8a;
+}
+
+.transaction-row {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-bottom: 1px solid rgba(14, 165, 233, 0.1);
+}
+
+.transaction-row:last-child {
+  border-bottom: none;
+}
+
+.transaction-row:hover {
+  background: linear-gradient(90deg, rgba(14, 165, 233, 0.08) 0%, rgba(6, 182, 212, 0.05) 100%);
+  transform: scale(1.01);
+  box-shadow: 0 0 20px rgba(14, 165, 233, 0.15);
+}
+
+.transaction-row.credit .transaction-badge {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(59, 130, 246, 0.1) 100%);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
+}
+
+.transaction-row.debit .transaction-badge {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(245, 158, 11, 0.1) 100%);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.2);
+}
+
+.transaction-row.credit .amount-cell {
+  color: #059669;
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(5, 150, 105, 0.2);
+}
+
+.transaction-row.debit .amount-cell {
+  color: #dc2626;
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(220, 38, 38, 0.2);
+}
+
+.transaction-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.datetime-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.date {
+  font-weight: 700;
+  color: #1e3a8a;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.time {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.amount-cell {
+  font-size: 15px;
+}
+
+.party-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.party-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(14, 165, 233, 0.4);
+}
+
+.party-name {
+  font-weight: 700;
+  color: #1e3a8a;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.transaction-summary {
+  background-color: white;
+}
+
+.transaction-summary h3 {
+  font-size: 18px;
+  color: #1e3a8a;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.summary-item {
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 249, 255, 0.95) 100%);
+  border: 2px solid rgba(14, 165, 233, 0.1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1), 0 0 40px rgba(14, 165, 233, 0.1);
+}
+
+.summary-item.credit {
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.15) 0%, rgba(16, 185, 129, 0.1) 100%);
+  border-left: 4px solid #10b981;
+  border: 2px solid rgba(52, 211, 153, 0.3);
+  box-shadow: 0 4px 16px rgba(52, 211, 153, 0.2), 0 0 20px rgba(52, 211, 153, 0.1);
+}
+
+.summary-item.debit {
+  background: linear-gradient(135deg, rgba(248, 113, 113, 0.15) 0%, rgba(239, 68, 68, 0.1) 100%);
+  border-left: 4px solid #ef4444;
+  border: 2px solid rgba(248, 113, 113, 0.3);
+  box-shadow: 0 4px 16px rgba(248, 113, 113, 0.2), 0 0 20px rgba(248, 113, 113, 0.1);
+}
+
+.summary-item.total {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.2) 0%, rgba(6, 182, 212, 0.15) 100%);
+  border-left: 4px solid #0ea5e9;
+  border: 2px solid rgba(14, 165, 233, 0.3);
+  box-shadow: 0 4px 16px rgba(14, 165, 233, 0.2), 0 0 20px rgba(14, 165, 233, 0.1);
+}
+
+.summary-item.credit .summary-value {
+  color: #6ee7b7;
+  text-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+}
+
+.summary-item.debit .summary-value {
+  color: #fca5a5;
+  text-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+}
+
+.summary-item.total .summary-value {
+  color: #93c5fd;
+  text-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+}
+
+.summary-label {
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.summary-value {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.summary-item.credit .summary-value {
+  color: #16a34a;
+}
+
+.summary-item.debit .summary-value {
+  color: #dc2626;
+}
+
+.summary-item.total .summary-value {
+  color: #2563eb;
+}
+
+@media (max-width: 768px) {
+  .transactions-table {
+    font-size: 13px;
+  }
+
+  .transactions-table th,
+  .transactions-table td {
+    padding: 12px 8px;
+  }
+
+  .party-name {
+    font-size: 13px;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
